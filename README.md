@@ -53,5 +53,4 @@ Reproducing Results:
 1. Train the Full MTLaFuz ArchitectureBashpython scripts/train.py --config configs/default_config.yaml --trials 50
 2. Evaluate and Generate Metrics (Table 3)To evaluate the trained model on the held-out test set ($N_{test} = 370,000$) and compute 95% confidence intervals across 50 independent trials:Bashpython scripts/evaluate.py --checkpoint checkpoints/mtlafuz_full.pt
 3. Run Ablation & Modality Dropout StudiesTo reproduce the single-modality baselines, two-layer variants (FLF+MLF w/o DLF), and modality dropout robustness benchmarks:Bashpython scripts/run_ablation.py --trials 50
-Benchmark 
-
+ 
