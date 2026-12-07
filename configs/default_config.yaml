@@ -1,0 +1,35 @@
+experiment:
+  name: "MTLaFuz_Full_Evaluation"
+  seed: 42
+  device: "cuda"
+
+data:
+  traffic_path: "data/processed/cicids_traffic.csv"
+  log_path: "data/processed/system_logs.csv"
+  uba_path: "data/processed/uba_streams.csv"
+  window_size_seconds: 60
+  batch_size: 256
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+
+model:
+  feature_fusion:
+    net_dim: 22
+    log_dim: 18
+    uba_dim: 10
+    hidden_dim: 64
+    num_heads: 4
+  model_fusion:
+    num_classes: 2
+    dropout: 0.3
+  decision_fusion:
+    conflict_threshold: 0.15
+    discount_factor: 0.9
+
+training:
+  epochs: 50
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  patience: 5
+  checkpoint_dir: "checkpoints/"
